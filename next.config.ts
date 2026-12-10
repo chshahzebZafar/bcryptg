@@ -56,6 +56,18 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/webp', 'image/avif'],
   },
+  async redirects() {
+    return [
+      // One canonical host. Vercel did this in its domain settings; on Hostinger
+      // the app has to, or www serves a full duplicate of the site.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.bcryptgenerator.org' }],
+        destination: 'https://bcryptgenerator.org/:path*',
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     return [
       {
