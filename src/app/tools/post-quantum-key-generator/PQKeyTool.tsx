@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import { CheckCircle2, XCircle, Eye, EyeOff, AlertTriangle } from 'lucide-react'
+import { CheckCircle2, XCircle, Eye, EyeOff } from 'lucide-react'
 import { CopyButton } from '@/components/ui/CopyButton'
 
 type Tab = 'kem' | 'dsa'
@@ -334,11 +334,6 @@ export function PQKeyTool() {
             {label}
           </button>
         ))}
-      </div>
-
-      <div className="flex items-start gap-2 bg-amber-950 border border-amber-700 rounded-lg px-4 py-3 text-amber-300 text-sm">
-        <AlertTriangle size={16} className="shrink-0 mt-0.5" aria-hidden="true" />
-        <span>Demo/testing only. Never use keys generated in a web page for production. Everything runs in your browser; nothing is sent to a server.</span>
       </div>
 
       <Segmented<Format>
