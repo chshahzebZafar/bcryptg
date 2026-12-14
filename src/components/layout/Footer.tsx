@@ -12,6 +12,7 @@ const tools = [
   { href: '/tools/password-strength', label: 'Password Strength' },
   { href: '/tools/password-leak-checker', label: 'Password Leak Checker' },
   { href: '/tools/wifi-qr-code-generator', label: 'Wi-Fi QR Code' },
+  { href: '/tools/post-quantum-key-generator', label: 'Post-Quantum Keys' },
 ]
 
 const learn = [

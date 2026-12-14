@@ -18,6 +18,7 @@ Key facts:
 - [Random PIN Generator](https://bcryptgenerator.org/tools/pin-generator): Secure random 4–12 digit PINs that skip patterns such as 0000, 1234 and 1212
 - [Password Leak Checker](https://bcryptgenerator.org/tools/password-leak-checker): Checks whether a password appears in known data breaches via the Pwned Passwords k-anonymity API; only a 5-character SHA-1 prefix leaves the browser
 - [Wi-Fi QR Code Generator](https://bcryptgenerator.org/tools/wifi-qr-code-generator): QR codes in the WIFI: format that join a network in one scan; PNG, SVG or printable card, generated in the browser
+- [Post-Quantum Key Generator](https://bcryptgenerator.org/tools/post-quantum-key-generator): ML-KEM (FIPS 203) and ML-DSA (FIPS 204) key generation, encapsulation, signing and verification in the browser, with size tables and Node.js, Python and OpenSSL examples
 - [SHA-256 Hash Generator](https://bcryptgenerator.org/tools/sha256): SHA-256 of UTF-8 text via the Web Crypto API, with test vectors
 - [MD5 Hash Generator](https://bcryptgenerator.org/tools/md5): MD5 of UTF-8 text, with test vectors and reasons hashes don't match
 

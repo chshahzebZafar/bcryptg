@@ -9,6 +9,7 @@
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
+    "@noble/post-quantum": "^0.8.0",
     "@types/bcryptjs": "^2.4.6",
     "@vercel/analytics": "^2.0.1",
     "bcryptjs": "^3.0.3",

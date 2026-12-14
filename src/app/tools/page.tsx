@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BreadcrumbSchema } from '@/components/seo/JsonLd'
-import { ChevronRight, Hash, Shield, Lock, KeyRound, FileCheck2, Grid3x3, ShieldAlert, Wifi } from 'lucide-react'
+import { ChevronRight, Hash, Shield, Lock, KeyRound, FileCheck2, Grid3x3, ShieldAlert, Wifi, ShieldCheck } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Free Security Tools: Hash, Password & PIN Generators',
@@ -99,6 +99,14 @@ const tools = [
     badgeColor: 'bg-emerald-900 text-emerald-300 border border-emerald-700',
   },
   {
+    href: '/tools/post-quantum-key-generator',
+    icon: ShieldCheck,
+    label: 'Post-Quantum Key Generator',
+    desc: 'Generate ML-KEM and ML-DSA (FIPS 203/204) key pairs, then encapsulate, sign and verify in your browser.',
+    badge: 'New',
+    badgeColor: 'bg-emerald-900 text-emerald-300 border border-emerald-700',
+  },
+  {
     href: '/tools/password-strength',
     icon: Shield,
     label: 'Password Strength Checker',
@@ -177,6 +185,7 @@ export default function ToolsPage() {
                 <tr><td>Pick a random PIN for a phone, SIM or bank card</td><td><Link href="/tools/pin-generator">PIN Generator</Link></td></tr>
                 <tr><td>Find out if a password has been leaked in a data breach</td><td><Link href="/tools/password-leak-checker">Password Leak Checker</Link></td></tr>
                 <tr><td>Let guests join your Wi-Fi by scanning a code</td><td><Link href="/tools/wifi-qr-code-generator">Wi-Fi QR Code Generator</Link></td></tr>
+                <tr><td>Try post-quantum ML-KEM and ML-DSA keys</td><td><Link href="/tools/post-quantum-key-generator">Post-Quantum Key Generator</Link></td></tr>
                 <tr><td>See how guessable a password is</td><td><Link href="/tools/password-strength">Password Strength Checker</Link></td></tr>
               </tbody>
             </table>
