@@ -8,10 +8,14 @@ import { PQKeyTool } from './PQKeyTool'
 import type { FAQ } from '@/types'
 
 export const metadata: Metadata = {
-  title: 'Post-Quantum Key Generator — ML-KEM & ML-DSA Online (FIPS 203/204)',
+  // Absolute title: with the site suffix this ran to ~90 characters and Google cut it off
+  title: { absolute: 'Post-Quantum Key Generator: ML-KEM & ML-DSA (FIPS 203/204)' },
   description:
-    'Generate ML-KEM (Kyber) and ML-DSA (Dilithium) key pairs in your browser, then encapsulate, sign and verify. Sizes, parameter choices and code for Node.js, Python and OpenSSL.',
-  keywords: ['ml-kem generator', 'ml-dsa generator', 'post-quantum key generator', 'kyber key generator', 'dilithium online', 'pqc tool', 'fips 203'],
+    'Generate ML-KEM (Kyber) and ML-DSA (Dilithium) keys in your browser, then encapsulate, sign and verify. With key sizes and Node.js, Python and OpenSSL code.',
+  keywords: [
+    'ml-kem generator', 'ml-dsa generator', 'post-quantum key generator', 'kyber key generator', 'dilithium online', 'pqc tool', 'fips 203',
+    'ml-kem key sizes', 'ml-dsa signature size', 'ml-kem vs rsa', 'ml-kem vs ml-dsa', 'crystals kyber', 'quantum safe encryption',
+  ],
   alternates: { canonical: 'https://bcryptgenerator.org/tools/post-quantum-key-generator' },
   openGraph: {
     siteName: 'BcryptGenerator.org',
@@ -74,6 +78,14 @@ const mistakes = [
 ]
 
 const faqs: FAQ[] = [
+  {
+    q: 'What is ML-KEM used for, and how is it different from RSA or ECDH?',
+    a: 'ML-KEM is used to agree on a secret key over an untrusted network, the job RSA key transport and ECDH (including X25519) do today, for example in the TLS handshake. The difference is that ML-KEM is built on lattice problems that no known quantum algorithm solves efficiently, while RSA and ECDH fall to Shor\'s algorithm. ML-KEM keys and ciphertexts are larger (1,184 and 1,088 bytes for ML-KEM-768), but it is fast: in the generator above, each operation takes around a millisecond, even in JavaScript.',
+  },
+  {
+    q: 'ML-KEM vs ML-DSA: which one do I need?',
+    a: 'They do different jobs, so most systems need both. ML-KEM establishes shared secrets for encryption (replacing ECDH and RSA key exchange). ML-DSA creates digital signatures that prove who sent something and that it wasn\'t changed (replacing RSA, ECDSA and Ed25519 signatures). A key pair for one cannot be used for the other.',
+  },
   {
     q: 'Is Kyber the same as ML-KEM?',
     a: 'Almost. ML-KEM is the standardized form of CRYSTALS-Kyber, published by NIST as FIPS 203 in August 2024. NIST made small changes during standardization, so ML-KEM keys and ciphertexts are not interchangeable with implementations of the earlier Kyber submission. In the same way, ML-DSA (FIPS 204) is the standardized form of CRYSTALS-Dilithium.',
@@ -150,6 +162,10 @@ export default function PostQuantumKeyGeneratorPage() {
           </p>
           <p>
             Post-quantum cryptography (PQC) uses different math that no known quantum algorithm breaks efficiently. It runs on ordinary computers. In August 2024 NIST published the first three standards: FIPS 203, 204 and 205.
+          </p>
+          <p>
+            For a plain-English overview of what is and isn&apos;t at risk (RSA, AES, SHA-256 and bcrypt), read{' '}
+            <Link href="/blog/can-quantum-computers-break-encryption">can quantum computers break encryption?</Link>
           </p>
 
           <h2>ML-KEM vs ML-DSA vs SLH-DSA</h2>

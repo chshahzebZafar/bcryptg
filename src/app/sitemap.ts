@@ -8,14 +8,14 @@ const base = 'https://bcryptgenerator.org'
 // Update the date when you edit a page's visible content, so search engines
 // and AI crawlers know to re-crawl it. Blog posts use their frontmatter.
 const staticPages: { path: string; updated: string; changeFrequency: 'weekly' | 'monthly' | 'yearly'; priority: number }[] = [
-  { path: '',                          updated: '2026-11-04', changeFrequency: 'weekly',  priority: 1.0 },
+  { path: '',                          updated: '2026-12-14', changeFrequency: 'weekly',  priority: 1.0 },
   { path: '/verify',                   updated: '2026-11-03', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/tools',                    updated: '2026-12-14', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/tools/password-generator', updated: '2026-11-15', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/tools/md5',                updated: '2026-11-15', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/tools/sha256',             updated: '2026-11-15', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/tools/password-strength',  updated: '2026-11-15', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/tools/hash-generator',     updated: '2026-11-15', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/tools/hash-generator',     updated: '2026-12-14', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/tools/pin-generator',      updated: '2026-11-15', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/tools/password-leak-checker', updated: '2026-11-15', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/tools/wifi-qr-code-generator', updated: '2026-11-15', changeFrequency: 'monthly', priority: 0.7 },

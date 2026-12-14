@@ -1,0 +1,114 @@
+---
+title: 'Can Quantum Computers Break Encryption? RSA, AES and bcrypt Explained'
+seoTitle: 'Can Quantum Computers Break Encryption? RSA, AES & bcrypt'
+description: 'Quantum computers threaten RSA and elliptic curves, not AES-256 or bcrypt. What is actually at risk, how close it is, and what replaces it (ML-KEM, ML-DSA).'
+date: '2026-12-14'
+lastModified: '2026-12-14'
+tags: ['post-quantum', 'encryption', 'security', 'cryptography']
+readingTime: '9 min read'
+---
+
+**Some of it, yes, and not yet.** A large enough quantum computer could break the public-key cryptography that protects almost every website and app today: RSA and elliptic-curve cryptography (ECDH, ECDSA, Ed25519, X25519). It would barely dent symmetric encryption like AES-256, hash functions like SHA-256, or password hashes like bcrypt. No publicly known quantum computer is anywhere near that size, but the replacement algorithms are already standardized and rolling out, and for some data the switch can't wait.
+
+## What breaks and what doesn't
+
+| Algorithm | What it does | Quantum threat | Status |
+|---|---|---|---|
+| RSA (any key size) | Key exchange, signatures | Broken by Shor's algorithm | Being replaced |
+| ECDH, X25519 | Key exchange | Broken by Shor's algorithm | Being replaced by ML-KEM |
+| ECDSA, Ed25519 | Signatures | Broken by Shor's algorithm | Being replaced by ML-DSA |
+| AES-128 | Symmetric encryption | Weakened by Grover's algorithm | Still approved |
+| AES-256 | Symmetric encryption | Weakened slightly | Safe; best choice for long-term data |
+| SHA-256, SHA-3 | Hashing | Weakened slightly | Safe |
+| bcrypt, Argon2id | Password hashing | Weakened slightly | Safe; password strength matters more |
+| ML-KEM, ML-DSA | Key exchange, signatures | No known efficient attack | The new standards |
+
+The pattern is simple: **public-key** algorithms are the problem; **symmetric** algorithms and hashes are fine.
+
+## Why RSA and elliptic curves break
+
+RSA is safe because factoring a 2,048-bit number is practically impossible for ordinary computers. Elliptic-curve cryptography relies on a similar hard problem, the discrete logarithm. In 1994 Peter Shor showed that a quantum computer could solve both problems efficiently. Making the key bigger doesn't fix it: RSA-4096 only raises the size of the quantum computer needed.
+
+How big a computer? The estimates keep shrinking. In 2019, Craig Gidney and Martin Ekerå estimated that breaking RSA-2048 would take about 20 million noisy qubits running for eight hours. In May 2025, Gidney published a new estimate of [under a million noisy qubits, running for under a week](https://arxiv.org/abs/2505.15917). In the same year Google noted that quantum computers with error rates good enough to matter had only [around 100 to 1,000 qubits](https://blog.google/security/tracking-cost-of-quantum-factori/). So there is still a large gap, but it is closing from both sides.
+
+## Why AES, SHA-256 and bcrypt survive
+
+The best known quantum attack on symmetric ciphers and hashes is Grover's algorithm, which speeds up brute-force guessing by at most a square root. In theory that halves the effective key length: AES-128 drops to roughly 64-bit strength and AES-256 to roughly 128-bit. In practice Grover's algorithm is much less useful than that suggests, because it has to run as one very long sequential computation that can't be split efficiently across many machines. NIST still uses AES-128 as the yardstick for its lowest post-quantum security level, and AES-256 leaves a very large margin.
+
+**Passwords** are in the same position. Bcrypt and Argon2id aren't public-key cryptography, so Shor's algorithm doesn't apply. Grover could at most speed up guessing by a square root, and each guess still costs a full, deliberately slow bcrypt computation. A long random password does far more for you than any change of algorithm. Our [bcrypt vs Argon2](/blog/bcrypt-vs-argon2) guide still applies unchanged.
+
+<TryTool href="/" icon="generator" title="Hash a password with bcrypt" cta="Open the bcrypt generator">Quantum computers don't change how passwords should be stored. Bcrypt at cost 12 is still a sound choice.</TryTool>
+
+## "Harvest now, decrypt later": why it matters today
+
+If quantum computers capable of breaking RSA are years away, why migrate now? Because encrypted traffic can be recorded today and decrypted later. Anyone who captures a TLS session protected only by RSA or elliptic-curve key exchange could read it once such a computer exists.
+
+That makes the urgency depend on how long your data must stay secret:
+
+- **Session data, short-lived tokens:** low risk from recording.
+- **Medical, legal, financial and government records, trade secrets, long-term personal data:** high risk, because they will still matter in 10 to 20 years.
+
+Signatures are different. A forged signature only works if the attacker has a quantum computer at the time, so signature migration is less urgent than key exchange, as long as it is done before such computers exist. The exception is long-lived signing keys, such as root certificates and firmware-signing keys, which can stay in use for a decade or more and need replacing early.
+
+## What replaces RSA and elliptic curves
+
+In August 2024 NIST published the first three post-quantum standards:
+
+| Standard | Algorithm | Former name | Replaces |
+|---|---|---|---|
+| FIPS 203 | ML-KEM | CRYSTALS-Kyber | RSA key transport, ECDH, X25519 |
+| FIPS 204 | ML-DSA | CRYSTALS-Dilithium | RSA, ECDSA and Ed25519 signatures |
+| FIPS 205 | SLH-DSA | SPHINCS+ | Signatures, as a hash-based backup |
+
+They run on ordinary computers. The main cost is size: an ML-KEM-768 public key is 1,184 bytes against 32 for X25519, and an ML-DSA-65 signature is 3,309 bytes against 64 for ECDSA P-256. Speed is not a problem: generating keys, encapsulating and signing each take around a millisecond, even in JavaScript.
+
+<TryTool href="/tools/post-quantum-key-generator" icon="tool" title="Try ML-KEM and ML-DSA yourself" cta="Open the post-quantum key generator">Generate keys, agree on a shared secret and sign a message with the new standards, entirely in your browser.</TryTool>
+
+## Is your website already quantum safe?
+
+Partly, and you may not have done anything. Modern browsers and servers now use a **hybrid** key exchange called `X25519MLKEM768` for TLS 1.3. It combines classical X25519 with ML-KEM-768, so the connection stays secure as long as either one holds. Current versions of Chrome, Edge, Firefox and Safari use it by default, and OpenSSL 3.5 supports it.
+
+You can check any site with OpenSSL 3.5 or later:
+
+```bash
+openssl s_client -connect example.com:443 -groups X25519MLKEM768 </dev/null 2>/dev/null | grep "Negotiated TLS1.3 group"
+```
+
+If the server supports it, this prints `Negotiated TLS1.3 group: X25519MLKEM768`. If it doesn't, the handshake fails and it prints `Negotiated TLS1.3 group: <NULL>`. We ran it on 14 December 2026:
+
+| Site | Post-quantum key exchange |
+|---|---|
+| cloudflare.com | Yes |
+| google.com | Yes |
+| bcryptgenerator.org | Yes |
+| github.com | No (uses X25519) |
+
+Two limits to keep in mind. This protects the **key exchange**, which is what "harvest now, decrypt later" targets. The website's **certificate** is still signed with RSA or ECDSA, because post-quantum certificates aren't yet in general use on the web.
+
+## When do organizations have to switch?
+
+In the US, [Executive Order 14412](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/) (June 2026) requires federal agencies to move their high-value assets and high-impact systems to post-quantum key establishment by **December 31, 2030**, and to post-quantum digital signatures by **December 31, 2031**. On 3 December 2026, NIST [said](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security) it will soon release "a revised and more aggressive deprecation timeline" for quantum-vulnerable algorithms, and urged organizations to accelerate their transition.
+
+## What developers should do now
+
+- **Inventory your public-key cryptography:** TLS, SSH, VPNs, code signing, JWT signing, encrypted backups and anything using RSA or elliptic curves.
+- **Upgrade your TLS stack** (for example to OpenSSL 3.5 or later) and make sure the hybrid `X25519MLKEM768` group is enabled.
+- **Prioritize long-lived secrets.** Data that must stay confidential for years gets post-quantum key exchange first.
+- **Use AES-256** for data encrypted at rest that must last a long time.
+- **Build in crypto agility:** don't hard-code one algorithm, key size or signature format, so you can swap them later.
+- **Use audited libraries**, never your own implementation, and test the larger key and signature sizes against your database columns, packet limits and storage.
+- **Leave password hashing alone:** bcrypt or Argon2id remain the right tools.
+
+## Quick answers
+
+**Is AES-256 quantum safe?** Yes, as far as anyone knows. Grover's algorithm at most halves its effective strength, which still leaves about 128 bits.
+
+**Is RSA-4096 quantum safe?** No. Shor's algorithm breaks RSA at any key size; larger keys only raise the size of the quantum computer needed.
+
+**Can quantum computers break Bitcoin?** Bitcoin's signatures use elliptic-curve cryptography, which Shor's algorithm would break, so a large quantum computer could forge signatures for coins whose public keys are already exposed. Its hashing, used in mining, is affected far less.
+
+**Is post-quantum cryptography the same as quantum cryptography?** No. Post-quantum cryptography is ordinary software that runs on today's computers and resists quantum attacks. Quantum cryptography, such as quantum key distribution (QKD), uses quantum physics itself and needs special hardware.
+
+**Has any real encryption been broken by a quantum computer yet?** Not publicly. No published demonstration has broken a real RSA or elliptic-curve key, and publicly known machines are still far smaller than the estimates above require.
+
+*Drafted with AI assistance; reviewed and tested by Shahzeb Zafar.*

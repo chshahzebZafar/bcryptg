@@ -3,7 +3,7 @@ title: 'What is Bcrypt? How It Works and What It Is Used For'
 seoTitle: 'What Is Bcrypt and How Does It Work?'
 description: 'Bcrypt is a slow, salted password hash. See how bcrypt works step by step in one diagram, what it is used for, and whether it is still secure in 2026.'
 date: '2026-01-15'
-lastModified: '2026-11-13'
+lastModified: '2026-12-14'
 tags: ['bcrypt', 'password hashing', 'security']
 readingTime: '8 min read'
 ---
@@ -88,6 +88,8 @@ Two caveats are worth knowing:
 
 - **Newer options exist.** OWASP now recommends **Argon2id** first for new systems, and bcrypt for systems where Argon2id isn't available. Argon2id also makes attackers pay in memory, not just computation. See [bcrypt vs Argon2](/blog/bcrypt-vs-argon2).
 - **The 72-byte limit.** Bcrypt only uses the first 72 bytes of a password. Some libraries silently ignore the rest, and newer ones reject longer passwords. See [bcrypt's maximum password length](/blog/bcrypt-72-byte-limit) for how to handle it.
+
+**What about quantum computers?** They don't change this. Quantum attacks threaten public-key cryptography such as RSA and elliptic curves, not slow password hashes: the best known quantum speedup for guessing passwords is small next to bcrypt's deliberate cost. See [can quantum computers break encryption?](/blog/can-quantum-computers-break-encryption)
 
 ## Bcrypt compared with other hashes
 

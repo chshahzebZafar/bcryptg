@@ -165,6 +165,11 @@ export default function HashGeneratorPage() {
             To verify a download, use the algorithm the publisher lists. To choose one yourself, use <strong>SHA-256</strong>. MD5 and SHA-1 still catch accidental corruption, but they no longer stop deliberate tampering: researchers created a practical{' '}
             <a href="https://shattered.io/" target="_blank" rel="noopener noreferrer">SHA-1 collision</a> in 2017, and MD5 collisions have been practical for even longer.
           </p>
+          <p>
+            Quantum computers don&apos;t change this advice: the SHA-2 family loses little security to known quantum attacks. They are a threat to public-key algorithms like RSA and elliptic curves instead. See{' '}
+            <Link href="/blog/can-quantum-computers-break-encryption">can quantum computers break encryption?</Link> or try the replacements in the{' '}
+            <Link href="/tools/post-quantum-key-generator">post-quantum key generator</Link>.
+          </p>
 
           <h2>Check a file&apos;s hash on Windows, macOS and Linux</h2>
           <p>Every operating system has a built-in checksum command, useful for files over 2 GB or for scripts.</p>

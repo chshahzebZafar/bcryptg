@@ -2,7 +2,7 @@
 title: 'Bcrypt vs Argon2: Which Should You Use in 2026?'
 description: 'A detailed comparison of bcrypt and Argon2 for password hashing. Learn the differences, what OWASP recommends, and when to choose each algorithm.'
 date: '2026-02-10'
-lastModified: '2026-10-16'
+lastModified: '2026-12-14'
 tags: ['bcrypt', 'argon2', 'password hashing', 'security']
 readingTime: '8 min read'
 ---
@@ -106,6 +106,8 @@ const valid = await bcrypt.compare(password, hash);
 ## The Bottom Line
 
 Both are secure when used correctly. For new projects, **Argon2id** is the forward-looking choice. For existing bcrypt systems, **staying on bcrypt with 12+ rounds is completely fine** — there's no urgent need to migrate.
+
+Quantum computers don't change this choice: they threaten public-key cryptography like RSA, not password hashes. See [can quantum computers break encryption?](/blog/can-quantum-computers-break-encryption)
 
 The worst password hashing algorithm is always the one you don't actually implement. Bcrypt works, is universal, and is well-understood. Use it confidently.
 

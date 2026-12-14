@@ -132,6 +132,20 @@ export default function HomePage() {
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start">
+            <Link
+              href="/tools/post-quantum-key-generator"
+              className="group block rounded-xl border border-blue-800 bg-blue-950/40 p-5 hover:border-blue-500 transition-colors"
+            >
+              <span className="inline-flex text-xs px-2 py-0.5 rounded-full font-medium bg-emerald-900 text-emerald-300 border border-emerald-700 mb-3">
+                New
+              </span>
+              <p className="text-slate-100 font-semibold group-hover:text-blue-400 transition-colors">Post-Quantum Key Generator</p>
+              <p className="text-slate-400 text-sm mt-1 leading-relaxed">
+                Try ML-KEM and ML-DSA, the NIST standards replacing RSA and elliptic curves. Generate keys, sign and verify in your browser.
+              </p>
+              <span className="inline-block mt-3 text-blue-400 text-sm font-medium group-hover:text-blue-300 transition-colors">Open the tool →</span>
+            </Link>
+
             <div className="bg-slate-900 border border-slate-700 rounded-xl p-5">
               <h3 className="text-sm font-semibold text-slate-300 mb-4 uppercase tracking-wide">Related Tools</h3>
               <div className="space-y-3">
