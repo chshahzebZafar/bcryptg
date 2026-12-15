@@ -9,15 +9,15 @@ import { ROUND_TIMINGS } from '@/lib/bcrypt'
 import type { FAQ } from '@/types'
 
 export const metadata: Metadata = {
-  title: 'Bcrypt Generator — Free Online Bcrypt Hash Generator',
+  title: 'Bcrypt Generator & Checker Online: Hash and Verify Free',
   description:
-    'Generate bcrypt password hashes instantly with adjustable salt rounds (4–14). Runs in your browser, with code snippets in 7 languages. Free — no signup required.',
+    'Generate a bcrypt hash online or check a password against an existing hash. Pick 4 to 14 rounds and copy code for 7 languages. Runs in your browser, no signup.',
   alternates: { canonical: 'https://bcryptgenerator.org' },
   openGraph: {
     siteName: 'BcryptGenerator.org',
     locale: 'en_US',
-    title: 'Free Bcrypt Hash Generator — Online Tool',
-    description: 'Generate bcrypt password hashes instantly with adjustable salt rounds. Client-side only. No signup required.',
+    title: 'Bcrypt Generator & Checker Online',
+    description: 'Generate a bcrypt hash or check a password against one. Runs in your browser, no signup.',
     url: 'https://bcryptgenerator.org',
     type: 'website',
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Free Bcrypt Hash Generator' }],
